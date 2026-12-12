@@ -12,6 +12,7 @@ newMerchantStoreItem => { "enabled": "#mm_enable_taronga", "type": "weapon", "ca
 addAmmoUser => { "ammoName": "HD10mAmmo", "name": "HDCurrawong" }
 addAmmoUser => { "ammoName": "HD4GBAmmo", "name": "HDCurrawong" }
 addAmmoUser => { "ammoName": "HD10mMag30", "name": "HDCurrawong" }
+addAmmoUser => { "ammoName": "MM_4mmSealant", "name": "HDCurrawong" }
 
 addStorageItemListFilter => { "name": "HD10mMag30", "allowed": "#mm_enable_currawong" }
 addStorageItemListFilter => { "name": "HDCurrawong", "allowed": "#mm_enable_currawong" }
@@ -40,6 +41,7 @@ newMerchantStoreItem => { "enabled": "#mm_enable_shotpistol", "type": "mag", "ca
 // Junco
 addAmmoUser => { "ammoName": "FourMilAmmo", "name": "JuncoPistol" }
 addAmmoUser => { "ammoName": "HD4mMag25", "name": "JuncoPistol" }
+addAmmoUser => { "ammoName": "MM_4mmSealant", "name": "JuncoPistol" }
 
 addSpawnTableSingleEntry => { "tableName": "ClipBoxReplaces", "name": "HDJuncoRandom", "weight": "#junco_clipbox_spawn_weight", "persists": "#mm_weapon_persistency" }
 addSpawnTableSingleEntry => { "tableName": "ClipMagReplaces", "name": "HD4mMag25Random", "weight": "#juncomag_clipmag_spawn_weight", "persists": "#mm_weapon_persistency" }
@@ -55,6 +57,7 @@ newMerchantStoreItem => { "enabled": "#mm_enable_junco", "type": "mag", "categor
 // Trocaz
 addAmmoUser => { "ammoName": "FourMilAmmo", "name": "HDTrocaz" }
 addAmmoUser => { "ammoName": "HD4mMag25", "name": "HDTrocaz" }
+addAmmoUser => { "ammoName": "MM_4mmSealant", "name": "HDTrocaz" }
 
 addSpawnTableSingleEntry => { "tableName": "ClipBoxReplaces", "name": "HDTrocazRandom", "weight": "#trocaz_clipbox_spawn_weight", "persists": "#mm_weapon_persistency" }
 addStorageItemListFilter => { "name": "HDTrocaz", "allowed": "#mm_enable_trocaz" }
