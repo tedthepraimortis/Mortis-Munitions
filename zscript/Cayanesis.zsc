@@ -36,8 +36,8 @@ class MM_Cayanesis:HDWeapon{
 	}
 	override double weaponbulk(){
 		int mg=weaponstatus[CYAS_MAG];
-		if(mg<0)return 126;
-		else return (126+ENC_9MAG30_LOADED)+mg*ENC_6MMFLECHETTE_LOADED;
+		if(mg<0)return (126+((weaponstatus[CYAS_TUBE]+weaponstatus[CYAS_SHOTGUNCHAMBER])*ENC_SHELLLOADED));
+		else return (126+ENC_6MAG50_LOADED)+mg*ENC_6MMFLECHETTE_LOADED+((weaponstatus[CYAS_TUBE]+weaponstatus[CYAS_SHOTGUNCHAMBER])*ENC_SHELLLOADED);
 	}
 	override void failedpickupunload(){
 		failedpickupunloadmag(CYAS_MAG,"MM_CayanesisMag");
@@ -51,20 +51,23 @@ class MM_Cayanesis:HDWeapon{
 	}
 	override void postbeginplay(){
 		super.postbeginplay();
-		if(weaponstatus[CYAS_AUTO]>0){
-		switch(weaponstatus[CYAS_SWITCHTYPE]){
-		case 1:
-			weaponstatus[CYAS_AUTO]=0;
-			break;
-		case 2:
-			weaponstatus[CYAS_AUTO]=1;
-			break;
-		case 3:
-			weaponstatus[CYAS_AUTO]=2;
-			break;
-		default:
-			break;
-		}}
+		if(weaponstatus[CYAS_AUTO]>0)
+		{
+			switch(weaponstatus[CYAS_SWITCHTYPE])
+			{
+				case 1:
+					weaponstatus[CYAS_AUTO]=0;
+					break;
+				case 2:
+					weaponstatus[CYAS_AUTO]=1;
+					break;
+				case 3:
+					weaponstatus[CYAS_AUTO]=2;
+					break;
+				default:
+					break;
+			}
+		}
 	}
 	override void ForceBasicAmmo(){
 		owner.A_TakeInventory("HD6mmFlechetteAmmo");
@@ -420,7 +423,7 @@ class MM_Cayanesis:HDWeapon{
 			HDFlashAlpha(-200);
 			A_Light1();
 		}
-		TNT1 A 2 A_MuzzleClimb(randompick(2.6,-2.6),frandom(-2.6,-5.6),randompick(-4,4),frandom(-2.6,-4.6));
+		TNT1 A 2 A_MuzzleClimb(randompick(2,-2),frandom(-2.6,-5.6),randompick(-4,4),frandom(-2.6,-4.6));
 		goto lightdone;
 	altfire:
 		#### A 0{
@@ -597,13 +600,16 @@ class MM_CayanesisRandom:IdleDummy{
 		}stop;
 	}
 }
+const ENC_6MAG50_EMPTY=14;
+const ENC_6MAG50=ENC_6MAG50_EMPTY+ENC_6MMFLECHETTE_LOADED*50;
+const ENC_6MAG50_LOADED=ENC_6MAG50*0.55; // a drum mag inside of the stock - [Tavi]
 
 class MM_CayanesisMag:HDMagAmmo{
 	default{
 		hdmagammo.maxperunit 50;
 		hdmagammo.roundtype "HD6mmFlechetteAmmo";
 		hdmagammo.roundbulk ENC_6MMFLECHETTE_LOADED;
-		hdmagammo.magbulk ENC_9MAG_EMPTY;
+		hdmagammo.magbulk ENC_6MAG50_EMPTY;
 		tag "$TAG_CAYANESISMAG";
 		inventory.pickupmessage "$PICKUP_CAYANESISMAG";
 		hdpickup.refid "650";
