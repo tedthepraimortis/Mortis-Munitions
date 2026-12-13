@@ -69,10 +69,6 @@ __Wigeon__
 - A heavily DRM'd 9mm NDM SMG made for quick breach and clear operations where the high damage high rate of fire requirements were very necessary.
 - Magazine fed with a manual bolt to clear jams when they happened, with anti-piracy protection built into the gun.
 
-__D4RT__
-
-- Microcell brontornis equivalent idfk i dont wabnba type this shit rn dude fuuuck
-
 __Kakapo__
 
 - plasgma pistol :)
@@ -118,3 +114,10 @@ __Pochard__
 - Sprites: Modified from ["Heavy Assault Rifle"](https://skfb.ly/6RGPy) by pixelgrapher which is licensed under [Creative Commons Attribution](http://creativecommons.org/licenses/by/4.0/).
 - Code based off the ZM66 and bits from UndeadZeratul's HD-Flashlight addon and HDCoreLib implementations.
 - A Pochard is a species of duck, function came from talking with Charlotte.Lua when the original 8.28mm Rifle was being made.
+
+__Cayanesis__
+
+- Sprites: Rendered from Killzone 1's rifle for the pickup sprite, temp held sprite is from Arachnocide v2.9, specifically Marion's rifle. Credits for that are for TommyG I believe?
+- Code based off of the SMG.
+- Name is part of the scientific name for the Gray-headed Kite.
+- Originally made for Satellaview and their love of Killzone.
