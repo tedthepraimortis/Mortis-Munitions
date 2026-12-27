@@ -529,13 +529,13 @@ class HDTrocazRandom:IdleDummy{
 }
 
 enum trocazstatus{
-	TRCProp_Flags=0,
+	// 0 for flags
 	TRCProp_Mag=1,
-	TRCProp_Chamber=2, //0 empty, 1 loaded
-	TRCProp_Dot=4,
-	TRCProp_HudTicker=8,
-	TRCProp_JustUnload=16,
-	TRCProp_ReflexSight=32,
-	TRCProp_LoadType=64,
-	TRCProp_Zoom=128
+	TRCProp_Chamber=2,
+	TRCProp_Dot=3,
+	TRCProp_HudTicker=4,
+	TRCProp_LoadType=5,
+	// Flag bits
+	TRCProp_JustUnload=1,
+	TRCProp_ReflexSight=2,
 };
