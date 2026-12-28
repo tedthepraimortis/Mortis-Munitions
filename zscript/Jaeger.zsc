@@ -292,7 +292,7 @@ class MM_Jaeger : ZM66ScopeHaver
 			#### B 3 offset(0,34);
 			#### B 4 offset(0,37){
 				A_MuzzleClimb(frandom(0.4,0.5),-frandom(0.6,0.8));
-				A_StartSound("weapons/pischamber2",8);
+				A_StartSound("weapons/jgr_boltbck",8);
 				int psch=invoker.weaponstatus[JGRProp_Chamber];
 				invoker.weaponstatus[JGRProp_Chamber]=0;
 				if(psch==2){
@@ -313,7 +313,7 @@ class MM_Jaeger : ZM66ScopeHaver
 					invoker.weaponstatus[JGRProp_Mag]--;
 				}
 			}
-			#### B 3 offset(0,35);
+			#### B 3 offset(0,35) A_StartSound("weapons/jgr_boltfwd",8);
 			goto nope;
 		althold:
 		hold:
@@ -343,23 +343,26 @@ class MM_Jaeger : ZM66ScopeHaver
 				);
 				A_WeaponReady(WRF_NOFIRE);
 			}
-			#### B 0{
-				if(invoker.weaponstatus[JGRProp_Mag]<1){
-					A_StartSound("weapons/pistoldry",8,CHANF_OVERLAP,0.9);
+			#### B 0
+			{
+				if(invoker.weaponstatus[JGRProp_Mag]<1)
+				{
+					A_StartSound("weapons/jgr_hammerh",8,CHANF_OVERLAP,0.9);
 					setweaponstate("nope");
-				}else{
+				}
+				else
+				{
 					invoker.weaponstatus[JGRProp_Chamber]=2;
 					invoker.weaponstatus[JGRProp_Mag]--;
 				}
 			}
 			#### B 1{
-				if(
-					(invoker.weaponstatus[0]&(JGRF_FIREMODE|JGRF_SELECTFIRE))
-					==(JGRF_FIREMODE|JGRF_SELECTFIRE)
-				){
+				if((invoker.weaponstatus[0]&(JGRF_FIREMODE|JGRF_SELECTFIRE))==(JGRF_FIREMODE|JGRF_SELECTFIRE))
+				{
 					IsMoving.Give(self,5);
 					A_Refire("fire");
-				}else A_Refire();
+				}
+				else A_Refire();
 			}goto ready;
 		flash:
 			JGFF A 0;
@@ -385,7 +388,7 @@ class MM_Jaeger : ZM66ScopeHaver
 
 				invoker.weaponstatus[JGRProp_Chamber]=1;
 			}
-			---- A 0 A_StartSound(invoker.WeaponStatus[0]&JGRF_UNSUPPRESSED?"weapons/pistol":"weapons/smg",CHAN_WEAPON);
+			---- A 0 A_StartSound(invoker.WeaponStatus[0]&JGRF_UNSUPPRESSED?"weapons/jaeger_u":"weapons/jaeger",CHAN_WEAPON);
 			---- A 0 A_Light1();
 			stop;
 		unload:
@@ -407,7 +410,7 @@ class MM_Jaeger : ZM66ScopeHaver
 				if(countinv("HDNDMLoose")){
 					A_TakeInventory("HDNDMLoose",1,TIF_NOTAKEINFINITE);
 					invoker.weaponstatus[JGRProp_Chamber]=2;
-					A_StartSound("weapons/pischamber1",8);
+					A_StartSound("weapons/jgr_boltbck",8);
 				}
 			}
 			#### B 2 offset(5,76);
@@ -439,7 +442,7 @@ class MM_Jaeger : ZM66ScopeHaver
 			---- A 1 offset(0,34) A_SetCrosshair(21);
 			---- A 1 offset(1,38);
 			---- A 2 offset(2,42);
-			---- A 3 offset(3,46) A_StartSound("weapons/pismagclick2",8,CHANF_OVERLAP);
+			---- A 3 offset(3,46) A_StartSound("weapons/jgr_magout",8,CHANF_OVERLAP);
 			---- A 0{
 				int pmg=invoker.weaponstatus[JGRProp_Mag];
 				invoker.weaponstatus[JGRProp_Mag]=-1;
@@ -475,7 +478,7 @@ class MM_Jaeger : ZM66ScopeHaver
 				let mmm=hdmagammo(findinventory("MM_NDMMag20"));
 				if(mmm){
 					invoker.weaponstatus[JGRProp_Mag]=mmm.TakeMag(true);
-					A_StartSound("weapons/pismagclick",8);
+					A_StartSound("weapons/jgr_magin",8);
 				}
 			}
 			goto reloadend;

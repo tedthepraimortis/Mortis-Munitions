@@ -112,3 +112,30 @@ $alias weapons/cya_sgreloadchamber weapons/huntreloadchamber
 $alias weapons/cya_sgrackfwd weapons/huntrackfwd
 $alias weapons/cya_sgopen weapons/huntopen
 $alias weapons/cya_sgreload weapons/huntreload
+
+// Jaeger
+$random weapons/jaeger_u {weapons/jgr_u_shot1 weapons/jgr_u_shot2 weapons/jgr_u_shot3 weapons/jgr_u_shot4}
+weapons/jgr_u_shot1 "Sounds/Jaeger/AKM_Shot_1.ogg"
+weapons/jgr_u_shot2 "Sounds/Jaeger/AKM_Shot_2.ogg"
+weapons/jgr_u_shot3 "Sounds/Jaeger/AKM_Shot_3.ogg"
+weapons/jgr_u_shot4 "Sounds/Jaeger/AKM_Shot_4.ogg"
+
+$random weapons/jaeger {weapons/jgr_shot1 weapons/jgr_shot2 weapons/jgr_shot3 weapons/jgr_shot4}
+weapons/jgr_shot1 "Sounds/Jaeger/Suppressed_Shot_22LR_1.ogg"
+weapons/jgr_shot2 "Sounds/Jaeger/Suppressed_Shot_22LR_2.ogg"
+weapons/jgr_shot3 "Sounds/Jaeger/Suppressed_Shot_22LR_3.ogg"
+weapons/jgr_shot4 "Sounds/Jaeger/Suppressed_Shot_22LR_4.ogg"
+weapons/jgr_boltfwd "Sounds/Jaeger/VSS_BoltSlideForward.ogg"
+weapons/jgr_boltbck "Sounds/Jaeger/VSS_BoltSlideBackHeld.ogg"
+
+$random weapons/jgr_hammerh {weapons/jgr_hmr1 weapons/jgr_hmr2 weapons/jgr_hmr3 weapons/jgr_hmr4}
+weapons/jgr_hmr1 "Sounds/Jaeger/VSS_HammerHit_1.ogg"
+weapons/jgr_hmr2 "Sounds/Jaeger/VSS_HammerHit_2.ogg"
+weapons/jgr_hmr3 "Sounds/Jaeger/VSS_HammerHit_3.ogg"
+weapons/jgr_hmr4 "Sounds/Jaeger/VSS_HammerHit_4.ogg"
+weapons/jgr_safety "Sounds/Jaeger/VSS_Safety.ogg"
+weapons/jgr_stockstow "Sounds/Jaeger/AKS74_StockStowed.ogg"
+weapons/jgr_stockdeploy "Sounds/Jaeger/AKS74_StockDeployed.ogg"
+
+weapons/jgr_magin "Sounds/Jaeger/VSS_MagazineIn.ogg"
+weapons/jgr_magout "Sounds/Jaeger/VSS_MagazineOut.ogg"
