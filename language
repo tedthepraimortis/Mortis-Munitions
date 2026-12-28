@@ -175,3 +175,10 @@ CYA_RELOADCHAMBER = "	Reload Shotgun Chamber\n";
 CYA_HELPTEXT_1 = " - Round Type: 6mm Flechettes\n";
 CYA_HELPTEXT_2 = " - Shell Type: Explosive Slug\n";
 CYA_HELPTEXT_3 = " - Weapon Type: Assault Carbine";
+
+// Jaeger
+OB_JAEGER = "%o got clawed through by %k's Jaeger.";
+PICKUP_JAEGER = "Picked up a P.M.I. \'Jaeger\' Carbine.";
+TAG_JAEGER = "P.M.I. \'Jaeger\' 9mm NDM Carbine";
+TAG_NDMMAG20 = "P.M.I. \'Jaeger\' Magazine";
+PICKUP_NDMMAG20 = "Picked up a 20 round 9mm NDM magazine.";
