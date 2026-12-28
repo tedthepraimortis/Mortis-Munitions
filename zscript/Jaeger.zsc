@@ -1,5 +1,5 @@
 // jaeger :)
-class MM_Jaeger : HDWeapon
+class MM_Jaeger : ZM66ScopeHaver
 {
 
 	enum JaegerFlags
@@ -7,15 +7,18 @@ class MM_Jaeger : HDWeapon
 		JGRF_SELECTFIRE=1,
 		JGRF_FIREMODE=2,
 		JGRF_JUSTUNLOAD=4,
+		JGRF_UNSUPPRESSED=8,
+		JGRF_STOCK=16,
+		JGRF_OPTIC=32
 	}
 
 	enum JaegerProperties
 	{
 		JGRProp_Mag=1,
 		JGRProp_Chamber=2, //0 empty, 1 spent, 2 loaded
-		JGRProp_Suppressor=3, //0 suppressed, 1 removed - [Tavi]
-		JGRProp_Stock=4, //0 heavy stock, 1 light stock - [Tavi]
-		JGRProp_Optic=5 // 0 no optic, 1 scope - [Tavi]
+		JGRProp_Dot=3,
+		JGRProp_Zoom=4,
+		JGRProp_Heat=5
 	}
 	
 	default
@@ -23,7 +26,7 @@ class MM_Jaeger : HDWeapon
 		+hdweapon.fitsinbackpack
 		+hdweapon.reverseguninertia
 
-		scale 0.63;
+		scale 0.96;
 
 		weapon.selectionorder 50;
 		weapon.slotnumber 4;
@@ -51,7 +54,7 @@ class MM_Jaeger : HDWeapon
         // hehe 1337 the UaS number - [Ted]
         weaponspecial = 1337;
         Super.PostBeginPlay();
-		if(JGRProp_Suppressor)
+		if(JGRF_UNSUPPRESSED)
 		{
 			barrellength = 24;
 			barrelwidth = 2;
@@ -87,14 +90,17 @@ class MM_Jaeger : HDWeapon
 	{
 		string spr;
 		int wep0=GetSpareWeaponValue(0,usespare);
-		if(GetSpareWeaponValue(JGRProp_Chamber,usespare)<1){
+		if(GetSpareWeaponValue(JGRProp_Chamber,usespare)<1)
+		{
 			if(wep0&JGRF_SELECTFIRE)spr="D";
 			else spr="B";
-		}else{
+		}
+		else
+		{
 			if(wep0&JGRF_SELECTFIRE)spr="C";
 			else spr="A";
 		}
-		return "PIST"..spr.."0",1.;
+		return ((wep0&JGRF_STOCK)?"JGLL":"JGRL")..spr.."0",1.;
 	}
 	
 	override void DrawHUDStuff(HDStatusBar sb,HDWeapon hdw,HDPlayerPawn hpl)
@@ -102,11 +108,11 @@ class MM_Jaeger : HDWeapon
 		if(sb.hudlevel==1){
 			int nextmagloaded=sb.GetNextLoadMag(hdmagammo(hpl.findinventory("MM_NDMMag20")));
 			if(nextmagloaded>=20){
-				sb.drawimage("CLP2NORM",(-46,-3),sb.DI_SCREEN_CENTER_BOTTOM,scale:(1,1));
+				sb.drawimage("JGRMA0",(-46,-3),sb.DI_SCREEN_CENTER_BOTTOM,scale:(1,1));
 			}else if(nextmagloaded<1){
-				sb.drawimage("CLP2EMPTY",(-46,-3),sb.DI_SCREEN_CENTER_BOTTOM,alpha:nextmagloaded?0.6:1.,scale:(1,1));
+				sb.drawimage("JGRMB0",(-46,-3),sb.DI_SCREEN_CENTER_BOTTOM,alpha:nextmagloaded?0.6:1.,scale:(1,1));
 			}else sb.drawbar(
-				"CLP2NORM","CLP2GREY",
+				"JGRMA0","JGRMC0",
 				nextmagloaded,20,
 				(-46,-3),-1,
 				sb.SHADER_VERT,sb.DI_SCREEN_CENTER_BOTTOM
@@ -130,44 +136,42 @@ class MM_Jaeger : HDWeapon
 		..LWPHELP_RELOAD..StringTable.Localize("$PISWH_RELOAD")
 		..LWPHELP_USE.."+"..LWPHELP_RELOAD..StringTable.Localize("$PISWH_UPRELOAD")
 		..LWPHELP_MAGMANAGER
-		..LWPHELP_UNLOADUNLOAD
-		;
+		..LWPHELP_UNLOADUNLOAD;
 	}
 	
 	override void DrawSightPicture
 	(HDStatusBar sb,HDWeapon hdw,HDPlayerPawn hpl,
 	bool sightbob,vector2 bob,double fov,bool scopeview,actor hpc)
 	{
-		int cx,cy,cw,ch;
-		[cx,cy,cw,ch]=screen.GetClipRect();
-		vector2 scc;
-		vector2 bobb=bob*1.3;
-
-		//if slide is pushed back, throw sights off line
-		if(hpl.player.getpsprite(PSP_WEAPON).frame>=2){
-			sb.SetClipRect(
-				-10+bob.x,-10+bob.y,20,19,
-				sb.DI_SCREEN_CENTER
-			);
-			bobb.y-=2;
-			scc=(0.7,0.8);
-		}else{
-			sb.SetClipRect(
-				-8+bob.x,-9+bob.y,16,15,
-				sb.DI_SCREEN_CENTER
-			);
-			scc=(0.6,0.6);
+		int scaledyoffset=47;
+		if(hdw.weaponstatus[0]&JGRF_OPTIC)
+		{
+			double dotoff=max(abs(bob.x),abs(bob.y));
+			if(dotoff<40)
+			{
+				string whichdot=sb.ChooseReflexReticle(hdw.weaponstatus[JGRProp_Dot]);
+				sb.drawimage(
+					whichdot,(0,0)+bob*1.1,sb.DI_SCREEN_CENTER|sb.DI_ITEM_CENTER,
+					alpha:0.8-dotoff*0.01,
+					col:0xFF000000|sb.crosshaircolor.GetInt()
+				);
+			}
+			
+			sb.drawimage("z66site",(0,0)+bob,sb.DI_SCREEN_CENTER|sb.DI_ITEM_CENTER);
+			
+			if(scopeview)ShowZMScope(hdw.weaponstatus[JGRProp_Zoom],hpc,sb,scaledyoffset,bob);
 		}
-		sb.drawimage(
-			"frntsite",(0,0)+bobb,sb.DI_SCREEN_CENTER|sb.DI_ITEM_TOP,
-			scale:scc
-		);
-		sb.SetClipRect(cx,cy,cw,ch);
-		sb.drawimage(
-			"backsite",(0,0)+bob,sb.DI_SCREEN_CENTER|sb.DI_ITEM_TOP,
-			alpha:0.9,
-			scale:scc
-		);
+		else
+		{
+			int cx,cy,cw,ch;
+			vector2 bobb=bob*1.18;
+
+			[cx,cy,cw,ch]=screen.GetClipRect();
+			sb.SetClipRect(-16+bob.x,-4+bob.y,32,16,sb.DI_SCREEN_CENTER);
+			sb.drawimage("smgfrntsit",(0,0)+bobb,sb.DI_SCREEN_CENTER|sb.DI_ITEM_TOP);
+			sb.SetClipRect(cx,cy,cw,ch);
+			sb.drawimage("smgbaksit",(0,0)+bob,sb.DI_SCREEN_CENTER|sb.DI_ITEM_TOP,alpha:0.9);
+		}
 	}
 	
 	override void DropOneAmmo(int amt)
@@ -194,28 +198,48 @@ class MM_Jaeger : HDWeapon
 	{
 		weaponstatus[JGRProp_Mag]=20;
 		weaponstatus[JGRProp_Chamber]=2;
+		weaponstatus[JGRProp_Zoom]=30;
 	}
 	
 	override void loadoutconfigure(string input)
 	{
 		int selectfire=getloadoutvar(input,"selectfire",1);
-		if(!selectfire){
+		if(!selectfire)
+		{
 			weaponstatus[0]&=~JGRF_SELECTFIRE;
 			weaponstatus[0]&=~JGRF_FIREMODE;
-		}else if(selectfire>0){
+		}
+		else if(selectfire>0)
+		{
 			weaponstatus[0]|=JGRF_SELECTFIRE;
 		}
-		if(weaponstatus[0]&JGRF_SELECTFIRE){
+		if(weaponstatus[0]&JGRF_SELECTFIRE)
+		{
 			int firemode=getloadoutvar(input,"firemode",1);
 			if(!firemode)weaponstatus[0]&=~JGRF_FIREMODE;
 			else if(firemode>0)weaponstatus[0]|=JGRF_FIREMODE;
+		}
+
+		int suppressor=getloadoutvar(input,"unsuppressed",1);
+		if(!suppressor)
+		{
+			weaponstatus[0]&=~JGRF_UNSUPPRESSED;
+		}
+
+		int wepdot=getloadoutvar(input,"dot",3);
+		int optic=getloadoutvar(input,"optic",1);
+		if(!optic&&wepdot<0)weaponstatus[0]&=~JGRF_OPTIC;
+		else
+		{
+			weaponstatus[0]|=JGRF_OPTIC;
+			if(wepdot>=0)weaponstatus[JGRProp_Dot]=wepdot;
 		}
 	}
 	
 	states
 	{
 		select0:
-			JGFG A 0 A_TakeInventory("NulledWeapon");
+			JGRA A 0 A_TakeInventory("NulledWeapon");
 			---- A 1 A_Raise();
 			---- A 1 A_Raise(30);
 			---- A 1 A_Raise(30);
@@ -223,7 +247,7 @@ class MM_Jaeger : HDWeapon
 			---- A 1 A_Raise(18);
 			wait;
 		deselect0:
-			JGFG A 0;
+			JGRA A 0;
 			---- AAA 1 A_Lower();
 			---- A 1 A_Lower(18);
 			---- A 1 A_Lower(24);
@@ -231,7 +255,7 @@ class MM_Jaeger : HDWeapon
 			wait;
 
 		ready:
-			JGFG A 0;
+			JGRA A 0;
 			#### # 0 A_SetCrosshair(21);
 			#### # 1 A_WeaponReady(WRF_ALL);
 			goto readyend;
@@ -336,21 +360,29 @@ class MM_Jaeger : HDWeapon
 				}else A_Refire();
 			}goto ready;
 		flash:
-			JGRF A 0;
-			---- A 1 bright{
-				HDFlashAlpha(64);
+			JGFF A 0;
+			---- A 1 bright
+			{
 				A_Light1();
-				let bbb=HDBulletActor.FireBullet(self,"HDB_NDM",spread:2.,speedfactor:frandom(0.97,1.03));
-				if(
-					frandom(0,ceilingz-floorz)<bbb.speed*0.3
-				)A_AlertMonsters(256);
+				let bbb=HDBulletActor.FireBullet(self,"HDB_NDM",spread:2.,speedfactor:frandom(1.27,1.33));
+				if(frandom(0,ceilingz-floorz)<bbb.speed*0.3)A_AlertMonsters(invoker.WeaponStatus[0]&JGRF_UNSUPPRESSED?256:12);
 
 				invoker.weaponstatus[JGRProp_Chamber]=1;
-				A_ZoomRecoil(0.995);
-				A_MuzzleClimb(-frandom(0.4,1.2),-frandom(0.4,1.6));
+				if(invoker.weaponstatus[0]&JGRF_STOCK)
+				{
+					HDFlashAlpha(16);
+					A_ZoomRecoil(0.90);
+					A_MuzzleClimb(0,0,-0.07,-0.14,-frandom(0.3,0.6),-frandom(1.,1.4),-frandom(0.2,0.4),-frandom(1.,1.4));
+				}
+				else
+				{
+					HDFlashAlpha(32);
+					A_ZoomRecoil(0.95);
+					A_MuzzleClimb(0,0,-0.2,-0.4,-frandom(0.5,0.9),-frandom(1.7,2.1),-frandom(0.5,0.9),-frandom(1.7,2.1));
+				}
 			}
-			---- A 0 A_StartSound("weapons/pistol",CHAN_WEAPON);
-			---- A 0 A_Light0();
+			---- A 0 A_StartSound(invoker.WeaponStatus[0]&JGRF_UNSUPPRESSED?"weapons/pistol":"weapons/smg",CHAN_WEAPON);
+			---- A 0 A_Light1();
 			stop;
 		unload:
 			---- A 0{
@@ -453,42 +485,46 @@ class MM_Jaeger : HDWeapon
 			goto nope;
 
 		spawn:
-			PIST ABCD -1 nodelay{
-				if(invoker.weaponstatus[JGRProp_Chamber]<1){
-					if(invoker.weaponstatus[0]&JGRF_SELECTFIRE)frame=3;
-					else frame=1;
-				}else{
-					if(invoker.weaponstatus[0]&JGRF_SELECTFIRE)frame=2;
-					else frame=0;
+			JGRL ABCDEFGH -1 nodelay
+			{
+				if(invoker.weaponstatus[0]&JGRF_STOCK){
+					sprite=getspriteindex("JRLLA0");
 				}
-			}stop;
+				if(invoker.weaponstatus[JGRProp_Mag]<0)frame=3;
+				else frame=1;
+
+				if(invoker.weaponstatus[0]&JGRF_SELECTFIRE)frame+=4;
+			}
+			JRLL ABCDEFGH -1;
+			stop;
 	}
 }
 
-class MM_NDMMag20:HDMagAmmo{
-	default{
-		//$Category "Ammo/Hideous Destructor/"
-		//$Title "Pistol Magazine"
-		//$Sprite "CLP2A0"
-
+class MM_NDMMag20:HDMagAmmo
+{
+	default
+	{
 		hdmagammo.maxperunit 20;
 		hdmagammo.roundtype "HDNDMLoose";
 		hdmagammo.roundbulk ENC_9_LOADED;
 		hdmagammo.magbulk ENC_426MAG_EMPTY;
+
 		tag "$TAG_NDMMAG20";
 		inventory.pickupmessage "$PICKUP_NDMMAG20";
 		hdpickup.refid "n20";
 	}
-	override string,string,name,double getmagsprite(int thismagamt){
-		string magsprite=(thismagamt>0)?"CLP2NORM":"CLP2EMPTY";
+	override string,string,name,double getmagsprite(int thismagamt)
+	{
+		string magsprite=(thismagamt>0)?"JGRMA0":"JGRMB0";
 		return magsprite,"NRNDA0","HDNDMLoose",0.6;
 	}
-	states{
-	spawn:
-		CLP2 A -1;
-		stop;
-	spawnempty:
-		CLP2 B -1 A_SpawnEmpty();
-		stop;
+	states
+	{
+		spawn:
+			JGRM A -1;
+			stop;
+		spawnempty:
+			JGRM B -1 A_SpawnEmpty();
+			stop;
 	}
 }
