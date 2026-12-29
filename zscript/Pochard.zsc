@@ -219,7 +219,7 @@ class HDPochard : WAN_20mmLauncher
 		//set to no-mag frame
 		if(GetSpareWeaponValue(PCHProp_Mag,usespare)<0)spr=spr.."C";
 		else spr=spr.."A";
-		Console.PrintF("sprite: "..spr);
+		
 		return spr.."0",1.;
 	}
 
