@@ -1,171 +1,33 @@
-class HDPochardDrum:HDMagAmmo{
-	default{
-		//$Category "Ammo/Hideous Destructor/"
-		//$Title "4.26mm UAC Standard Mag"
-		//$Sprite "CLIPB0"
-
-		hdmagammo.maxperunit 101;  //NOTE: *only* the guns do the "+100 for dirty mag" thing
-		hdmagammo.roundtype "EightMilAmmo";
-		hdmagammo.roundbulk ENC_426_LOADED;
-		hdmagammo.magbulk ENC_426MAG_EMPTY;
-		hdmagammo.extracttime 8;
-
-		tag "$TAG_POCHARDDRUM";
-		hdpickup.refid "108";
-		inventory.pickupmessage "$PICKUP_POCHARDDRUM";
-	}
-
-	int breakchance;
-	int sealtimer;
-
-	override void postbeginplay(){
-		super.postbeginplay();
-		sealtimer=0;
-		breakchance=0;
-	}
-	override void doeffect(){
-		if(sealtimer>0)sealtimer--;
-		if(breakchance>0)breakchance--;
-		super.doeffect();
-	}
-	override string pickupmessage(){
-		string pms=super.pickupmessage();
-		if(mags[0]<101)pms.appendformat(" %s",StringTable.Localize("$426MAGMSG"));
-		return pms;
-	}
-	override string,string,name,double getmagsprite(int thismagamt){
-		string magsprite;
-		if(thismagamt>=101)magsprite="ZMAGA0";
-		else if(thismagamt>0)magsprite="ZMAGB0";
-		else magsprite="ZMAGC0";
-		return magsprite,"RBRSBRN","EightMilAmmo",2.;
-	}
-	override int GetMagHudCount(int input){
-		if(input==101)return 100;
-		return input;
-	}
-	bool DirtyMagsOnly(){
-		if(mags.size()!=amount)return false;
-		for(int i=0;i<amount;i++){
-			if(mags[i]>=101)return false;
-		}
-		return true;
-	}
-	override bool Extract(){
-		SyncAmount();
-		int mindex=mags.size()-1;
-		if(
-			mags.size()<1
-			||mags[mindex]<1
-			||owner.A_JumpIfInventory(roundtype,0,"null")
-		)return false;
-		if(mags[mindex]==101){
-			if(sealtimer<1){
-				owner.A_Log(string.format(StringTable.Localize("$426MAGREALLY"),StringTable.Localize("$426MAGMSG")),true);
-				sealtimer=10;
-				extracttime=9;
-				return false;
-			}else{
-				mags[mindex]=100;
-				extracttime=12;
-				owner.A_StartSound("magmanager/426open",CHAN_WEAPON,CHANF_OVERLAP);
-				return false;
-			}
-		}else extracttime=default.extracttime;
-		int totake=min(random(1,24),mags[mindex]);
-		if(totake<HDPickup.MaxGive(owner,roundtype,roundbulk))HDF.Give(owner,roundtype,totake);
-		else HDPickup.DropItem(owner,roundtype,totake);
-		owner.A_StartSound("magmanager/extract",CHAN_WEAPON);
-		owner.A_StartSound("magmanager/extract426",CHAN_WEAPON,CHANF_OVERLAP,0.4);
-		mags[mindex]-=totake;
-		return true;
-	}
-	override bool Insert(){
-		SyncAmount();
-		if(
-			mags.size()<1
-			||mags[mags.size()-1]>=100
-			||!owner.countinv(roundtype)
-		)return false;
-		owner.A_TakeInventory(roundtype,1,TIF_NOTAKEINFINITE);
-		owner.A_StartSound("magmanager/insert",8);
-		if(random(0,80)<=breakchance){
-			owner.A_StartSound("magmanager/426shatter",8,CHANF_OVERLAP);
-			owner.A_SpawnItemEx("HDSmokeChunk",12,0,owner.height-12,4,frandom(-2,2),frandom(2,4));
-			owner.damagemobj(self,owner,1,"hot",DMG_NO_ARMOR);
-			breakchance=min(breakchance+25,80);
-			return false;
-		}
-		breakchance=max(breakchance,24);
-		owner.A_StartSound("weapons/pocket",9,volume:frandom(0.1,0.6));
-		mags[mags.size()-1]++;
-		return true;
-	}
-	override void Consolidate(){
-		SyncAmount();
-		if(amount<2)return;
-		int totalrounds=0;
-		int howmanymags=0;
-		for(int i=0;i<amount;i++){
-			int thismag=mags[i];
-			if(
-				!thismag
-				||thismag>=100
-			)continue;
-			howmanymags++;
-			totalrounds+=mags[i]%50;
-			mags[i]=0; //keep the empties, do NOT call clear()!
-		}
-		if(howmanymags>1)totalrounds=int(totalrounds*frandom(0.9,1.));
-		for(int i=0;i<amount;i++){
-			if(mags[i]>=100)continue;
-			int toinsert=clamp(totalrounds,mags[i],100);
-			mags[i]=toinsert;
-			totalrounds-=toinsert;
-			if(totalrounds<1)break;
-		}
-	}
-	states(actor){
-	spawn:
-		ZMAG AB -1 nodelay{
-			if(!mags.size()){destroy();return;}
-			int mmm=mags[0];
-			if(mmm>101)mags[0]=min(100,mmm%100);
-			if(mmm<101)frame=1;
-		}stop;
-	spawnempty:
-		ZMAG C -1 A_SpawnEmpty();
-		stop;
-	}
-}
-
-class HDPochard:WAN_20mmLauncher{
-	default{
-		//$Category "Weapons/Hideous Destructor"
-		//$Title "ZM66 Rifle (All)"
-		//$Sprite "RIGLA0"
-
+// Big bird, big gun, what's not to love? ohwaitthebugs. - [Tavi]
+class HDPochard : WAN_20mmLauncher
+{
+	Default
+	{
 		+hdweapon.fitsinbackpack
 		weapon.selectionorder 20;
 		weapon.slotnumber 4;
 		weapon.slotpriority 2;
+
+		inventory.icon "PCHGLA0";
 		inventory.pickupsound "misc/w_pkup";
-		inventory.pickupmessage "$PICKUP_POCHARD";
+
 		scale 0.7;
 		weapon.bobrangex 0.2;
 		weapon.bobrangey 0.8;
+
 		obituary "$OB_ZM66";
-		hdweapon.refid "pch";
 		tag "$TAG_POCHARD";
-		inventory.icon "RIGLA0";
+		inventory.pickupmessage "$PICKUP_POCHARD";
+
+		hdweapon.refid "pch";
 
 		hdweapon.ammo1 "HDPochardDrum",1;
 		hdweapon.ammo2 "WAN_20mmGrenadeAmmo",1;
 
 		hdweapon.loadoutcodes "
-			\cunogl - 0/1, whether it has a launcher
-			\cusemi - 0/1, whether it has a fire selector enabled
-			\cufiremode - 0-2, semi/auto/burst
+			\cunogl - 0/1, whether it has a 20mm launcher
+			\cusemi - 0/1, whether it has a fire selector
+			\cufiremode - 0/1, semi/burst
 			\cudot - 0-5";
 	}
 
@@ -290,12 +152,12 @@ class HDPochard:WAN_20mmLauncher{
 
 		if(wep0&PCHRF_NOLAUNCHER){
 			if(wep0&PCHRF_NOFIRESELECT)
-				spr="RIFS";
-			else spr="RIFL";
+				spr="PCFS";
+			else spr="PCFL";
 		}else{
 			if(wep0&PCHRF_NOFIRESELECT)
-				spr="RIGS";
-			else spr="RIGL";
+				spr="PCGS";
+			else spr="PCGL";
 		}
 
 		//set to no-mag frame
@@ -308,15 +170,16 @@ class HDPochard:WAN_20mmLauncher{
 		if(sb.hudlevel==1){
 			int nextmagloaded=sb.GetNextLoadMag(hdmagammo(hpl.findinventory("HDPochardDrum")));
 			if(nextmagloaded>100){
-				sb.drawimage("ZMAGA0",(-46,-3),sb.DI_SCREEN_CENTER_BOTTOM,scale:(2,2));
+				sb.drawimage("PCHMA0",(-46,-3),sb.DI_SCREEN_CENTER_BOTTOM,scale:(2,2));
 			}else if(nextmagloaded<1){
-				sb.drawimage("ZMAGC0",(-46,-3),sb.DI_SCREEN_CENTER_BOTTOM,alpha:nextmagloaded?0.6:1.,scale:(2,2));
+				sb.drawimage("PCHMC0",(-46,-3),sb.DI_SCREEN_CENTER_BOTTOM,alpha:nextmagloaded?0.6:1.,scale:(2,2));
 			}else sb.drawbar(
-				"ZMAGNORM","ZMAGGREY",
+				"PCHMNORM","PCHMGREY",
 				nextmagloaded,100,
 				(-46,-3),-1,
 				sb.SHADER_VERT,sb.DI_SCREEN_CENTER_BOTTOM
 			);
+
 			sb.drawnum(hpl.countinv("HDPochardDrum"),-43,-8,sb.DI_SCREEN_CENTER_BOTTOM);
 			if(!(hdw.weaponstatus[0]&PCHRF_NOLAUNCHER)){
 				sb.drawimage("MA7GB0",(-62,-4),sb.DI_SCREEN_CENTER_BOTTOM,scale:(1.1, 1.1));
@@ -335,7 +198,7 @@ class HDPochard:WAN_20mmLauncher{
 			sb.drawrect(-19,-10,3,1);
 			lod++;
 		}
-		if(hdw.weaponstatus[PCHRS_MAG]>200)lod=random[shitgun](10,99);
+		if(hdw.weaponstatus[PCHRS_MAG]>100)lod=random[shitgun](10,99);
 		sb.drawnum(lod,-16,-22,sb.DI_SCREEN_CENTER_BOTTOM|sb.DI_TEXT_ALIGN_RIGHT,Font.CR_RED);
 		if(hdw.weaponstatus[0]&PCHRF_GLMODE){
 			DrawRifleGrenadeStatus(sb,hdw);
@@ -388,10 +251,10 @@ class HDPochard:WAN_20mmLauncher{
 		double blx=150;
 		if(!(weaponstatus[0]&PCHRF_NOLAUNCHER)){
 			blx+=15;
-			if(weaponstatus[0]&PCHRF_GRENADELOADED)blx+=ENC_ROCKETLOADED;
+			if(weaponstatus[0]&PCHRF_GRENADELOADED)blx+=ENC_20MMGRENADELOADED;
 		}
 		int mgg=weaponstatus[PCHRS_MAG];
-		return blx+(mgg<0?0:(ENC_426MAG_LOADED+mgg*ENC_426_LOADED));
+		return blx+(mgg<0?0:(ENC_426MAG_LOADED*3.5+mgg*ENC_828_LOADED));
 	}
 	override void failedpickupunload(){
 		failedpickupunloadmag(PCHRS_MAG,"HDPochardDrum");
@@ -438,7 +301,7 @@ class HDPochard:WAN_20mmLauncher{
 				(invoker.owner?1:10)
 				+max(invoker.weaponstatus[PCHRS_AUTO],hht)
 				+invoker.weaponstatus[PCHRS_BORESTRETCHED]
-				+(invoker.weaponstatus[PCHRS_MAG]>200?10:0);
+				+(invoker.weaponstatus[PCHRS_MAG]>100?10:0);
 			if(random(0,2000)<rnd){
 				invoker.weaponstatus[PCHRS_FLAGS]|=PCHRF_CHAMBERBROKEN;
 			}
@@ -555,8 +418,6 @@ class HDPochard:WAN_20mmLauncher{
 			A_StartSound("weapons/rifle",CHAN_WEAPON);
 			A_ZoomRecoil(max(0.95,1.-0.05*min(invoker.weaponstatus[PCHRS_AUTO],3)));
 
-			//shoot the bullet
-			//copypaste any changes to spawnshoot as well!
 			double brnd=max(invoker.weaponstatus[PCHRS_HEAT],invoker.weaponstatus[PCHRS_BORESTRETCHED])*0.01;
 			HDBulletActor.FireBullet(self,"HDB_828",spread:brnd>1.2?brnd:0);
 
@@ -617,7 +478,9 @@ class HDPochard:WAN_20mmLauncher{
 			}else{
 				A_GunFlash();
 				A_WeaponReady(WRF_NOFIRE);
-				if(invoker.weaponstatus[PCHRS_AUTO]>=1)invoker.weaponstatus[PCHRS_AUTO]++;
+				if(invoker.weaponstatus[PCHRS_AUTO]>=1 && !brokenround())invoker.weaponstatus[PCHRS_AUTO]++;
+				else if (invoker.weaponstatus[PCHRS_AUTO]>=1)invoker.weaponstatus[PCHRS_AUTO]+randompick(-1,-1,0,0,0,1,2,3);
+				clamp(invoker.weaponstatus[PCHRS_AUTO],0,6);
 			}
 		}
 	chamber:
@@ -969,10 +832,10 @@ class HDPochard:WAN_20mmLauncher{
 		goto nope;
 
 	spawn:
-		RIFL DCBA 0;
-		RIGL DCBA 0;
-		RIFS DCBA 0;
-		RIGS DA 0;
+		PCFL DCBA 0;
+		PCGL DCBA 0;
+		PCFS DCBA 0;
+		PCGS DA 0;
 		---- A 0{
 			//don't jam just because
 			if(
@@ -991,63 +854,19 @@ class HDPochard:WAN_20mmLauncher{
 			//set sprite
 			if(invoker.weaponstatus[0]&PCHRF_NOLAUNCHER){
 				if(invoker.weaponstatus[0]&PCHRF_NOFIRESELECT)
-					sprite=getspriteindex("RIFSA0");
-				else sprite=getspriteindex("RIFLA0");
+					sprite=getspriteindex("PCFLA0");
+				else sprite=getspriteindex("PCFSA0");
 			}else{
 				if(invoker.weaponstatus[0]&PCHRF_NOFIRESELECT)
-					sprite=getspriteindex("RIGSA0");
-				else sprite=getspriteindex("RIGLA0");
+					sprite=getspriteindex("PCGLA0");
+				else sprite=getspriteindex("PCGSA0");
 			}
 
 			//set to no-mag frame
 			if(invoker.weaponstatus[PCHRS_MAG]<0){
 				frame=3;
 			}
-
-			if(
-				invoker.weaponstatus[0]&PCHRF_CHAMBER
-				&&!(invoker.weaponstatus[0]&PCHRF_CHAMBERBROKEN)
-				&&invoker.weaponstatus[PCHRS_HEAT]>HDCONST_ZM66COOKOFF
-			)setstatelabel("spawnshoot");
 		}
-	spawnshoot:
-		#### C 1 bright light("SHOT"){
-			if(invoker.weaponstatus[0]&PCHRF_NOLAUNCHER){
-				sprite=getspriteindex("RIFLA0");
-			}else sprite=getspriteindex("RIGLA0");
-
-			//shoot the bullet
-			//copy any changes to flash as well!
-			double brnd=invoker.weaponstatus[PCHRS_HEAT]*0.01;
-			let bbb=HDBulletActor.FireBullet(self,"HDB_828",spread:brnd>1.2?invoker.weaponstatus[PCHRS_HEAT]*0.1:0);
-
-			//if overlapping owner, treat owner as shooter
-			let targ=invoker.target;
-			if(
-				targ
-				&&abs(targ.pos.x-invoker.pos.x)<=targ.radius
-				&&abs(targ.pos.y-invoker.pos.y)<=targ.radius
-			){
-				bbb.target=targ;
-			}
-			A_ChangeVelocity(
-				frandom(-0.4,0.1)*cos(pitch),
-				frandom(-0.1,0.08),
-				sin(pitch)+frandom(-1.,1.),CVF_RELATIVE
-			);
-			A_StartSound("weapons/rifle",CHAN_VOICE);
-			invoker.weaponstatus[PCHRS_HEAT]+=random(3,5);
-			angle+=frandom(2,-7);
-			pitch+=frandom(-4,4);
-		}
-		#### B 0{
-			invoker.weaponstatus[0]&=~(PCHRF_CHAMBER|PCHRF_CHAMBERBROKEN);
-			if(invoker.weaponstatus[PCHRS_MAG]%100>0){
-				invoker.weaponstatus[PCHRS_MAG]--;
-				invoker.weaponstatus[0]|=PCHRF_CHAMBER;
-				brokenround();
-			}
-		}goto spawn2;
 	}
 
 	override inventory CreateTossable(int amt){
@@ -1087,7 +906,7 @@ class HDPochard:WAN_20mmLauncher{
 		int nogl=getloadoutvar(input,"nogl",1);
 		//disable launchers if rocket grenades denylisted
 		string denylist=hd_noloadout;
-		if(denylist.IndexOf('blo')>=0)nogl=1;
+		if(denylist.IndexOf('2gr')>=0)nogl=1;
 		if(!nogl){
 			weaponstatus[0]&=~PCHRF_NOLAUNCHER;
 		}else if(nogl>0){
@@ -1145,3 +964,148 @@ enum pchrstatus{
 	PCHProp_DrainTicker=9,
 	PCHProp_MountPoint=10,
 };
+
+class HDPochardDrum:HDMagAmmo
+{
+	default
+	{
+		//$Category "Ammo/Hideous Destructor/"
+		//$Title "4.26mm UAC Standard Mag"
+		//$Sprite "CLIPB0"
+
+		hdmagammo.maxperunit 101;  //NOTE: *only* the guns do the "+100 for dirty mag" thing
+		hdmagammo.roundtype "EightMilAmmo";
+		hdmagammo.roundbulk ENC_828_LOADED;
+		hdmagammo.magbulk ENC_426MAG_EMPTY*3.5;
+		hdmagammo.extracttime 8;
+
+		tag "$TAG_POCHARDDRUM";
+		hdpickup.refid "108";
+		inventory.pickupmessage "$PICKUP_POCHARDDRUM";
+	}
+
+	int breakchance;
+	int sealtimer;
+
+	override void postbeginplay(){
+		super.postbeginplay();
+		sealtimer=0;
+		breakchance=0;
+	}
+	override void doeffect(){
+		if(sealtimer>0)sealtimer--;
+		if(breakchance>0)breakchance--;
+		super.doeffect();
+	}
+	override string pickupmessage(){
+		string pms=super.pickupmessage();
+		if(mags[0]<101)pms.appendformat(" %s",StringTable.Localize("$426MAGMSG"));
+		return pms;
+	}
+	override string,string,name,double getmagsprite(int thismagamt){
+		string magsprite;
+		if(thismagamt>=101)magsprite="PCHMA0";
+		else if(thismagamt>0)magsprite="PCHMB0";
+		else magsprite="PCHMC0";
+		return magsprite,"828RA0","EightMilAmmo",2.;
+	}
+	override int GetMagHudCount(int input){
+		if(input==101)return 100;
+		return input;
+	}
+	bool DirtyMagsOnly(){
+		if(mags.size()!=amount)return false;
+		for(int i=0;i<amount;i++){
+			if(mags[i]>=101)return false;
+		}
+		return true;
+	}
+	override bool Extract(){
+		SyncAmount();
+		int mindex=mags.size()-1;
+		if(
+			mags.size()<1
+			||mags[mindex]<1
+			||owner.A_JumpIfInventory(roundtype,0,"null")
+		)return false;
+		if(mags[mindex]==101)
+		{
+			if(sealtimer<1){
+				owner.A_Log(string.format(StringTable.Localize("$426MAGREALLY"),StringTable.Localize("$426MAGMSG")),true);
+				sealtimer=10;
+				extracttime=9;
+				return false;
+			}else{
+				mags[mindex]=100;
+				extracttime=12;
+				owner.A_StartSound("magmanager/426open",CHAN_WEAPON,CHANF_OVERLAP);
+				return false;
+			}
+		}
+		else extracttime=default.extracttime;
+		int totake=min(random(1,24),mags[mindex]);
+		if(totake<HDPickup.MaxGive(owner,roundtype,roundbulk))HDF.Give(owner,roundtype,totake);
+		else HDPickup.DropItem(owner,roundtype,totake);
+		owner.A_StartSound("magmanager/extract",CHAN_WEAPON);
+		owner.A_StartSound("magmanager/extract426",CHAN_WEAPON,CHANF_OVERLAP,0.4);
+		mags[mindex]-=totake;
+		return true;
+	}
+	override bool Insert(){
+		SyncAmount();
+		if(
+			mags.size()<1
+			||mags[mags.size()-1]>=100
+			||!owner.countinv(roundtype)
+		)return false;
+		owner.A_TakeInventory(roundtype,1,TIF_NOTAKEINFINITE);
+		owner.A_StartSound("magmanager/insert",8);
+		if(random(0,80)<=breakchance){
+			owner.A_StartSound("magmanager/426shatter",8,CHANF_OVERLAP);
+			owner.A_SpawnItemEx("HDSmokeChunk",12,0,owner.height-12,4,frandom(-2,2),frandom(2,4));
+			owner.damagemobj(self,owner,1,"hot",DMG_NO_ARMOR);
+			breakchance=min(breakchance+25,80);
+			return false;
+		}
+		breakchance=max(breakchance,24);
+		owner.A_StartSound("weapons/pocket",9,volume:frandom(0.1,0.6));
+		mags[mags.size()-1]++;
+		return true;
+	}
+	override void Consolidate(){
+		SyncAmount();
+		if(amount<2)return;
+		int totalrounds=0;
+		int howmanymags=0;
+		for(int i=0;i<amount;i++){
+			int thismag=mags[i];
+			if(
+				!thismag
+				||thismag>=100
+			)continue;
+			howmanymags++;
+			totalrounds+=mags[i]%50;
+			mags[i]=0; //keep the empties, do NOT call clear()!
+		}
+		if(howmanymags>1)totalrounds=int(totalrounds*frandom(0.9,1.));
+		for(int i=0;i<amount;i++){
+			if(mags[i]>=100)continue;
+			int toinsert=clamp(totalrounds,mags[i],100);
+			mags[i]=toinsert;
+			totalrounds-=toinsert;
+			if(totalrounds<1)break;
+		}
+	}
+	states(actor){
+	spawn:
+		PCHM AB -1 nodelay{
+			if(!mags.size()){destroy();return;}
+			int mmm=mags[0];
+			if(mmm>101)mags[0]=min(100,mmm%100);
+			if(mmm<101)frame=1;
+		}stop;
+	spawnempty:
+		PCHM C -1 A_SpawnEmpty();
+		stop;
+	}
+}

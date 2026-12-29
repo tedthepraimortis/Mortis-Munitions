@@ -96,7 +96,7 @@ __Junco__
 - Code: Heavily based on the ZM66 by Matt
 - Naming and function ideas from kylethedragon, ComradeNikki and UndeadZeratul.
 
-__Featherduster__
+__Gallopavo__
 
 - Sprites: ComradeNikki
 - Naming and function ideas from UndeadZeratul, ComradeNikki and Satellaview-Dev.
@@ -111,7 +111,7 @@ __Trocaz__
 
 __Pochard__
 
-- Sprites: Modified from ["Heavy Assault Rifle"](https://skfb.ly/6RGPy) by pixelgrapher which is licensed under [Creative Commons Attribution](http://creativecommons.org/licenses/by/4.0/).
+- Sprites: Sgt. Shivers, originally seen in DRLA as the Marksman Rifle.
 - Code based off the ZM66 and bits from UndeadZeratul's HD-Flashlight addon and HDCoreLib implementations.
 - A Pochard is a species of duck, function came from talking with Charlotte.Lua when the original 8.28mm Rifle was being made.
 
@@ -125,6 +125,6 @@ __Cayanesis__
 __Jaeger__
 
 - HUD/Viewsprite: LossForWords
-- World sprite: Potetobloke
+- World sprite: Potetobloke, edited by tavithepraimortis
 - Scope sprite on the hud/viewsprite: TG5/@Yummers!#8257
 - Original mod taken from is an AS Val liberator reskin by Harlie/harlieharhar on the hdest discord
