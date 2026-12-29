@@ -181,4 +181,4 @@ OB_JAEGER = "%o got clawed through by %k's Jaeger.";
 PICKUP_JAEGER = "Picked up a P.M.I. \'Jaeger\' Carbine.";
 TAG_JAEGER = "P.M.I. \'Jaeger\' 9mm NDM Carbine";
 TAG_NDMMAG20 = "P.M.I. \'Jaeger\' Magazine";
-PICKUP_NDMMAG20 = "Picked up a 20 round 9mm NDM magazine.";
+PICKUP_NDMMAG20 = "Picked up a 20-round 9mm NDM magazine.";
