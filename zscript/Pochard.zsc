@@ -8,7 +8,7 @@ class HDPochard : WAN_20mmLauncher
 		weapon.slotnumber 4;
 		weapon.slotpriority 2;
 
-		inventory.icon "PCHGLA0";
+		inventory.icon "PCGLA0";
 		inventory.pickupsound "misc/w_pkup";
 
 		scale 0.7;
@@ -266,7 +266,7 @@ class HDPochard : WAN_20mmLauncher
 			lod++;
 		}
 		
-		if(hdw.weaponstatus[PCHProp_Mag]>100)lod=random[shitgun](1,299);
+		if(hdw.weaponstatus[PCHProp_Mag]>150)lod=random[shitgun](1,299);
 		sb.drawnum(lod,-16,-22,sb.DI_SCREEN_CENTER_BOTTOM|sb.DI_TEXT_ALIGN_RIGHT,Font.CR_RED);
 		if(hdw.weaponstatus[0]&PCHFlags_LauncherMode)DrawRifleGrenadeStatus(sb,hdw);
 		// TODO: Replace this with a less number-y method, like a [!] when it gets dangerously hot. - [Tavi]
@@ -387,7 +387,8 @@ class HDPochard : WAN_20mmLauncher
 		}
 		return false;
 	}
-	action bool brokenround(){
+	action bool brokenround()
+	{
 		if(!(invoker.weaponstatus[PCHProp_Flags]&PCHFlags_ChamberBroken)){
 			int hht=invoker.weaponstatus[PCHProp_Heat];
 			if(hht>240)invoker.weaponstatus[PCHProp_BoreStretched]++;
@@ -397,10 +398,12 @@ class HDPochard : WAN_20mmLauncher
 				+max(invoker.weaponstatus[PCHProp_Auto],hht)
 				+invoker.weaponstatus[PCHProp_BoreStretched]
 				+(invoker.weaponstatus[PCHProp_Mag]>100?10:0);
-			if(random(0,2000)<rnd){
+			if(random(0,2000)<rnd)
+			{
 				invoker.weaponstatus[PCHProp_Flags]|=PCHFlags_ChamberBroken;
 			}
-		}return invoker.weaponstatus[PCHProp_Flags]&PCHFlags_ChamberBroken;
+		}
+		return invoker.weaponstatus[PCHProp_Flags]&PCHFlags_ChamberBroken;
 	}
 	void resetLight() {
         let wasActive = active;
@@ -445,28 +448,39 @@ class HDPochard : WAN_20mmLauncher
         if (innerLight) innerLight.destroy();
     }
 
-	void lightcheck() {
-		if (active) {
+	void lightcheck() 
+	{
+		if (active) 
+		{
             deactivateLight();
-        } else {
+        } 
+		else 
+		{
             activateLight();
         }
 	}
 
-	void lightoff() {
-		if(active) { 
+	void lightoff() 
+	{
+		if(active) 
+		{ 
 			deactivateLight();
 		}
 	}
-	states{
+	
+	states
+	{
 	ready:
-		PCRD A 1{
+		PCRD A 1
+		{
 			if(A_CheckCookoff())return;
 			else A_WeaponReady(WRF_ALL);
 			if(invoker.weaponstatus[PCHProp_Auto]>1)invoker.weaponstatus[PCHProp_Auto]=1;
-		}goto readyend;
+		}
+		goto readyend;
 	firemode:
-		PCRD A 1{
+		PCRD A 1
+		{
 			if (PressingUse())
 			{
 				invoker.lightcheck();
@@ -482,31 +496,31 @@ class HDPochard : WAN_20mmLauncher
 
 
 	select0:
-		PCRD A 0{
+		PCRD A 0
+		{
 			if(!countinv("NulledWeapon"))invoker.weaponstatus[0]&=~PCHFlags_LauncherMode;
-			if(invoker.weaponstatus[0]&PCHFlags_NoLauncher){
+			if(invoker.weaponstatus[0]&PCHFlags_NoLauncher)
+			{
 				invoker.weaponstatus[0]&=~PCHFlags_GrenadeLoaded;
 				setweaponstate("select0small");
 			}
-		}goto select0big;
+		}
+		goto select0big;
 	deselect0:
-		PCRD A 0{
-			if(
-				invoker.weaponstatus[PCHProp_Heat]>HDCONST_ZM66COOKOFF
-				&&!(invoker.weaponstatus[0]&PCHFlags_ChamberBroken)
-				&&(
-					invoker.weaponstatus[PCHProp_Mag]||
-					invoker.weaponstatus[PCHProp_Flags]&PCHFlags_Chamber
-				)
-			){
+		PCRD A 0
+		{
+			if(invoker.weaponstatus[PCHProp_Heat]>HDCONST_ZM66COOKOFF&&!(invoker.weaponstatus[0]&PCHFlags_ChamberBroken)&&(invoker.weaponstatus[PCHProp_Mag]||invoker.weaponstatus[PCHProp_Flags]&PCHFlags_Chamber))
+			{
 				DropInventory(invoker);
 				return;
 			}
 			invoker.deactivateLight();
 			if(invoker.weaponstatus[0]&PCHFlags_NoLauncher)setweaponstate("deselect0small");
-		}goto deselect0big;
+		}
+		goto deselect0big;
 	flash:
-		PCRD F 1 bright{
+		PCRD F 1 bright
+		{
 			A_Light1();
 			HDFlashAlpha(-16);
 			A_StartSound("weapons/rifle",CHAN_WEAPON);
@@ -515,11 +529,7 @@ class HDPochard : WAN_20mmLauncher
 			double brnd=max(invoker.weaponstatus[PCHProp_Heat],invoker.weaponstatus[PCHProp_BoreStretched])*0.01;
 			HDBulletActor.FireBullet(self,"HDB_828",spread:brnd>1.2?brnd:0);
 
-			A_MuzzleClimb(
-				-frandom(0.2,0.25),-frandom(0,0.15),
-				-0.2,-frandom(1.3,1.4),
-				-frandom(0.6,1.8),-frandom(2.3,3.6)
-			);
+			A_MuzzleClimb(-frandom(0.2,0.25),-frandom(0,0.15),-0.2,-frandom(1.3,1.4),-frandom(0.6,1.8),-frandom(2.3,3.6));
 
 			invoker.weaponstatus[PCHProp_Flags]&=~PCHFlags_Chamber;
 			invoker.weaponstatus[PCHProp_Heat]+=random(3,5);
@@ -528,25 +538,28 @@ class HDPochard : WAN_20mmLauncher
 		}
 		goto lightdone;
 
-
 	fire:
-		PCRD A 2{
+		PCRD A 2
+		{
 			if(invoker.weaponstatus[PCHProp_Flags]&PCHFlags_LauncherMode)setweaponstate("firefrag");
 			else if(invoker.weaponstatus[PCHProp_Auto]>0)A_SetTics(3);
-		}goto shootgun;
+		}
+		goto shootgun;
 	hold:
 		PCRD A 0 A_JumpIf(invoker.weaponstatus[0]&PCHFlags_LauncherMode,"FireFrag");
 		PCRD A 0 A_JumpIf(invoker.weaponstatus[0]&PCHFlags_NoFireSelect,"nope");
 		PCRD A 0 A_JumpIf(invoker.weaponstatus[PCHProp_Auto]>6,"nope");
 		PCRD A 0 A_JumpIf(invoker.weaponstatus[PCHProp_Auto],"shootgun");
 	althold:
-		---- A 1{
+		---- A 1
+		{
 			if(!A_CheckCookoff())A_WeaponReady(WRF_NOFIRE);
 		}
 		---- A 0 A_Refire();
 		goto ready;
 	jam:
-		PCRD B 1 offset(-1,36){
+		PCRD B 1 offset(-1,36)
+		{
 			A_StartSound("weapons/riflejam",CHAN_WEAPON,CHANF_OVERLAP);
 			invoker.weaponstatus[0]|=PCHFlags_ChamberBroken;
 			invoker.weaponstatus[PCHProp_Flags]&=~PCHFlags_Chamber;
@@ -557,19 +570,18 @@ class HDPochard : WAN_20mmLauncher
 	shootgun:
 		PCRD A 1{
             if(invoker.weaponstatus[PCHProp_Auto]>=1)A_SetTics(2);
-			if(
-				//can neither shoot nor chamber
-				invoker.weaponstatus[0]&PCHFlags_ChamberBroken
-				||(
-					!(invoker.weaponstatus[PCHProp_Flags]&PCHFlags_Chamber)
-					&&invoker.weaponstatus[PCHProp_Mag]<1
-				)
-			){
+			//can neither shoot nor chamber
+			if(invoker.weaponstatus[0]&PCHFlags_ChamberBroken||(!(invoker.weaponstatus[PCHProp_Flags]&PCHFlags_Chamber)&&invoker.weaponstatus[PCHProp_Mag]<1))
+			{
 				setweaponstate("nope");
-			}else if(!(invoker.weaponstatus[PCHProp_Flags]&PCHFlags_Chamber)){
+			}
+			else if(!(invoker.weaponstatus[PCHProp_Flags]&PCHFlags_Chamber))
+			{
 				//no shot but can chamber
 				setweaponstate("chamber_manual");
-			}else{
+			}
+			else
+			{
 				A_GunFlash();
 				A_WeaponReady(WRF_NOFIRE);
 				if(invoker.weaponstatus[PCHProp_Auto]>=1 && !brokenround())invoker.weaponstatus[PCHProp_Auto]++;
@@ -605,19 +617,23 @@ class HDPochard : WAN_20mmLauncher
 		goto ready;
 
 	cookoffaltfirelayer:
-		TNT1 AAA 1{
+		TNT1 AAA 1
+		{
 			if(JustPressed(BT_ALTFIRE)){
 				invoker.weaponstatus[0]^=PCHFlags_LauncherMode;
 				A_SetTics(10);
 			}else if(JustPressed(BT_ATTACK)&&invoker.weaponstatus[0]&PCHFlags_LauncherMode)A_Overlay(11,"nadeflash");
-		}stop;
+		}
+		stop;
 	cookoff:
-		PCRD A 0{
+		PCRD A 0
+		{
 			A_ClearRefire();
 			if(
 				(invoker.weaponstatus[PCHProp_Mag]>=0)	//something to detach
 				&&(justpressed(BT_RELOAD)||justpressed(BT_UNLOAD))	//trying to detach
-			){
+			)
+			{
 				A_StartSound("weapons/rifleclick2",CHAN_WEAPON,CHANF_OVERLAP);
 				A_StartSound("weapons/rifleunload",CHAN_WEAPON,CHANF_OVERLAP);
 				HDMagAmmo.SpawnMag(self,"HDPochardDrum",invoker.weaponstatus[PCHProp_Mag]);
@@ -653,32 +669,33 @@ class HDPochard : WAN_20mmLauncher
 		}
         
 	reload:
-		PCRD A 0{
+		PCRD A 0
+		{
 			invoker.weaponstatus[PCHProp_Flags]&=~PCHFlags_UnloadOnly;
-			if(	//full mag, no jam, not unload-only - why hit reload at all?
-				!(invoker.weaponstatus[0]&PCHFlags_ChamberBroken)
-				&&invoker.weaponstatus[PCHProp_Mag]%100>=100
-				&&!(invoker.weaponstatus[PCHProp_Flags]&PCHFlags_UnloadOnly)
-			){
-				setweaponstate("nope");
-			}else if(	//if jammed, treat as unloading
-				invoker.weaponstatus[PCHProp_Mag]<0
-				&&invoker.weaponstatus[0]&PCHFlags_ChamberBroken
-			){
+			if(!(invoker.weaponstatus[0]&PCHFlags_ChamberBroken)&&invoker.weaponstatus[PCHProp_Mag]%100>=100&&!(invoker.weaponstatus[PCHProp_Flags]&PCHFlags_UnloadOnly))
+			{
+				setweaponstate("nope");	
+			}
+			// if jammed, treat as unloading
+			else if (invoker.weaponstatus[PCHProp_Mag]<0 && invoker.weaponstatus[0]&PCHFlags_ChamberBroken)
+			{
 				invoker.weaponstatus[PCHProp_Flags]|=PCHFlags_UnloadOnly;
 				setweaponstate("unloadchamber");
-			}else if(!HDMagAmmo.NothingLoaded(self,"HDPochardDrum")){
+			}
+			else if(!HDMagAmmo.NothingLoaded(self,"HDPochardDrum"))
+			{
 				setweaponstate("unloadmag");
 			}
-		}goto nope;
+		}
+		goto nope;
 	unloadmag:
 		PCRD A 1 offset(0,33);
 		PCRD A 2 offset(-3,34);
 		PCRD A 3 offset(-8,37);
-		PCRD B 2 offset(-11,39){
-			if(	//no mag, skip unload
-				invoker.weaponstatus[PCHProp_Mag]<0
-			){
+		PCRD B 2 offset(-11,39)
+		{
+			if(invoker.weaponstatus[PCHProp_Mag]<0)
+			{
 				setweaponstate("magout");
 			}
 			if(invoker.weaponstatus[0]&PCHFlags_ChamberBroken)
@@ -686,40 +703,49 @@ class HDPochard : WAN_20mmLauncher
 			A_MuzzleClimb(-0.3,-0.3,wepdot:false);
 			A_StartSound("weapons/rifleclick2",CHAN_WEAPON,CHANF_OVERLAP);
 		}
-		PCRD B 6 offset(-12,40){
+		PCRD B 6 offset(-12,40)
+		{
 			A_MuzzleClimb(-0.3,-0.3,wepdot:false);
 			A_StartSound("weapons/rifleunload",CHAN_WEAPON);
 		}
-		PCRD B 35 offset(-14,44){
+		PCRD B 35 offset(-14,44)
+		{
 			int inmag=invoker.weaponstatus[PCHProp_Mag];
 			if(inmag>101)inmag=min(100,inmag%100);
 			invoker.weaponstatus[PCHProp_Mag]=-1;
-			if(
-				!PressingUnload()&&!PressingReload()
-				||A_JumpIfInventory("HDPochardDrum",0,"null")
-			){
+
+			if(!PressingUnload()&&!PressingReload()||A_JumpIfInventory("HDPochardDrum",0,"null"))
+			{
 				HDMagAmmo.SpawnMag(self,"HDPochardDrum",inmag);
 				A_SetTics(1);
-			}else{
+			}
+			else
+			{
 				HDMagAmmo.GiveMag(self,"HDPochardDrum",inmag);
 				A_StartSound("weapons/pocket",CHAN_WEAPON);
 				if(inmag<101)A_Log(StringTable.Localize("$426MAGMSG"),true);
 			}
 		}
 	magout:
-		PCRD B 0{
-			if(
-				invoker.weaponstatus[PCHProp_Flags]&PCHFlags_UnloadOnly
-				||!countinv("HDPochardDrum")
-			)setweaponstate("reloadend");
+		PCRD B 0
+		{
+			if(invoker.weaponstatus[PCHProp_Flags]&PCHFlags_UnloadOnly||!countinv("HDPochardDrum"))setweaponstate("reloadend");
 		} //fallthrough to loadmag
 	loadmag:
-		---- A 22 offset(-15,44){
+		---- A 22 offset(-15,44)
+		{
 			let zmag=HDPochardDrum(findinventory("HDPochardDrum"));
-			if(!zmag){setweaponstate("reloadend");return;}
+			if(!zmag)
+			{
+				setweaponstate("reloadend");
+				return;
+			}
+			
 			A_StartSound("weapons/pocket",CHAN_WEAPON);
+			
 			if(zmag.DirtyMagsOnly())invoker.weaponstatus[0]|=PCHFlags_LoadingDirty;
-			else{
+			else
+			{
 				invoker.weaponstatus[0]&=~PCHFlags_LoadingDirty;
 				A_SetTics(26);
 			}
@@ -729,43 +755,53 @@ class HDPochard : WAN_20mmLauncher
 		PCRD B 10 offset(-15,45)A_StartSound("weapons/rifleload",CHAN_WEAPON);
 		PCRD B 3 offset(-14,44){
 			let zmag=HDPochardDrum(findinventory("HDPochardDrum"));
-			if(!zmag){setweaponstate("reloadend");return;}
-			if(zmag.DirtyMagsOnly()){
+			if(!zmag)
+			{
+				setweaponstate("reloadend");
+				return;
+			}
+			
+			if(zmag.DirtyMagsOnly())
+			{
 				setweaponstate("loadmagdirty");
 				return;
 			}
 			invoker.weaponstatus[PCHProp_Mag]=zmag.TakeMag(true);
 			A_StartSound("weapons/rifleclick2",CHAN_WEAPON);
-		}goto reloadend;
+		}
+		goto reloadend;
 	loadmagdirty:
-		PCRD B 0{
+		PCRD B 0
+		{
 			if(PressingReload())invoker.weaponstatus[0]|=PCHFlags_PressingReload;
 			else invoker.weaponstatus[0]&=~PCHFlags_PressingReload;
 		}
-		PCRD B 6 offset(-15,45)A_StartSound("weapons/rifleload",CHAN_WEAPON);
-		PCRD B 2 offset(-15,42)A_WeaponMessage(StringTable.Localize("$ZM426MAGMSG"),70);
-		PCRD BBBBBBBAAAA 1 offset(-15,41){
-			bool prr=PressingReload();
-			if(
-				prr
-				&&!(invoker.weaponstatus[0]&PCHFlags_PressingReload)
-			){
+		PCRD B 6 offset(-15,45) A_StartSound("weapons/rifleload",CHAN_WEAPON);
+		PCRD B 2 offset(-15,42) A_WeaponMessage(StringTable.Localize("$ZM426MAGMSG"),70);
+		PCRD BBBBBBBAAAA 1 offset(-15,41)
+		{
+			if(PressingReload()&&!(invoker.weaponstatus[0]&PCHFlags_PressingReload))
+			{
 				setweaponstate("reallyloadmagdirty");
 			}
 			else if(!PressingReload())invoker.weaponstatus[0]&=~PCHFlags_PressingReload;
 		}
 		goto nope;
 	reallyloadmagdirty:
-		PCRD B 3 offset(-14,44)A_StartSound("weapons/rifleclick2",CHAN_WEAPON);
-		PCRD A 12 offset(-18,50){
+		PCRD B 3 offset(-14,44) A_StartSound("weapons/rifleclick2",CHAN_WEAPON);
+		PCRD A 12 offset(-18,50)
+		{
 			let zmag=HDPochardDrum(findinventory("HDPochardDrum"));
-			if(!zmag){setweaponstate("reloadend");return;}
+			if(!zmag)
+			{
+				setweaponstate("reloadend");
+				return;
+			}
+			
 			invoker.weaponstatus[PCHProp_Mag]=zmag.TakeMag(true)+100;
-			A_MuzzleClimb(
-				-frandom(0.4,0.6),frandom(2.,3.)
-				-frandom(0.2,0.3),frandom(1.,1.6),
-				wepdot:false
-			);
+			
+			A_MuzzleClimb(-frandom(0.4,0.6),frandom(2.,3.)-frandom(0.2,0.3),frandom(1.,1.6),wepdot:false);
+
 			A_StartSound("weapons/rifleclick2",CHAN_WEAPON,CHANF_OVERLAP);
 			A_StartSound("weapons/smack",CHAN_WEAPON,CHANF_OVERLAP);
 
@@ -1037,12 +1073,8 @@ class HDPochard : WAN_20mmLauncher
 
 class HDPochardDrum:HDMagAmmo
 {
-	default
+	Default
 	{
-		//$Category "Ammo/Hideous Destructor/"
-		//$Title "4.26mm UAC Standard Mag"
-		//$Sprite "CLIPB0"
-
 		hdmagammo.maxperunit 101;  //NOTE: *only* the guns do the "+100 for dirty mag" thing
 		hdmagammo.roundtype "EightMilAmmo";
 		hdmagammo.roundbulk ENC_828_LOADED;
@@ -1056,6 +1088,7 @@ class HDPochardDrum:HDMagAmmo
 
 	int breakchance;
 	int sealtimer;
+    bool reseal;
 
 	override void postbeginplay(){
 		super.postbeginplay();
@@ -1066,6 +1099,7 @@ class HDPochardDrum:HDMagAmmo
 		if(sealtimer>0)sealtimer--;
 		if(breakchance>0)breakchance--;
 		super.doeffect();
+        reseal = owner && owner.player && owner.player.cmd.buttons&BT_USE;
 	}
 	override string pickupmessage(){
 		string pms=super.pickupmessage();
@@ -1089,6 +1123,61 @@ class HDPochardDrum:HDMagAmmo
 			if(mags[i]>=101)return false;
 		}
 		return true;
+	}
+	override void DrawRoundCount(HDStatusBar sb,HDPlayerPawn hpl,name roundsprite,double scl,int offx,int offy,MagManager magman){
+		offx+=40;
+		scl=1.6;
+		sb.drawstring(
+			sb.pSmallFont,sb.FormatNumber(hpl.countinv(roundtype)),
+			(offx+2,offy),sb.DI_SCREEN_CENTER|sb.DI_TEXT_ALIGN_LEFT,
+			font.CR_BROWN
+		);
+
+
+		if(!!magman){
+			int rounddir=magman.weaponstatus[MMSS_ROUNDDIR];
+			if(rounddir!=0){
+				int broffx=offx;
+				int broffy=offy;
+				if(rounddir<0)broffx+=rounddir;
+				else broffx=rounddir+offx-40;
+				if(bseesdaggers){
+					broffy+=20;
+					if(
+						rounddir<-20
+						||(
+							rounddir>0
+							&&rounddir<20
+						)
+					){
+						broffy+=((broffx-offx)>>1);
+					}
+				}
+				broffy+=abs(abs(rounddir)-20)-20;
+				sb.drawimage(roundsprite,(broffx,broffy),
+					sb.DI_SCREEN_CENTER|sb.DI_ITEM_RIGHT_TOP,
+					scale:(scl,scl)
+				);
+			}
+		}
+
+		sb.drawimage(roundsprite,(offx,offy),
+			sb.DI_SCREEN_CENTER|sb.DI_ITEM_RIGHT_TOP,
+			scale:(scl,scl)
+		);
+		if(!!hpl.countinv("MM_4mmSealant")){
+			offy+=14;
+			sb.drawstring(
+				sb.pSmallFont,sb.FormatNumber(hpl.countinv("MM_4mmSealant")).." \cu[Use] x2 Reseal Full Mag",
+				(offx+2,offy),sb.DI_SCREEN_CENTER|sb.DI_TEXT_ALIGN_LEFT,
+				font.CR_BROWN,
+                scale:(0.6,0.6)
+			);
+			sb.drawimage("SEALA0",(offx,offy),
+				sb.DI_SCREEN_CENTER|sb.DI_ITEM_RIGHT_TOP,
+				scale:(0.8,0.8)
+			);
+		}
 	}
 	override bool Extract(){
 		SyncAmount();
@@ -1123,6 +1212,16 @@ class HDPochardDrum:HDMagAmmo
 	}
 	override bool Insert(){
 		SyncAmount();
+        if(reseal && mags[mags.size()-1]==100 && owner.countinv("MM_4mmSealant",2))
+        {
+            mags[mags.size()-1]++;
+            owner.A_StartSound("magmanager/insert",16);
+            owner.A_TakeInventory("MM_4mmSealant",2,TIF_NOTAKEINFINITE);
+        }
+		else if (reseal && mags[mags.size()-1]==100)
+		{
+			owner.A_Log("I don't have enough sealant to cover this...");
+		}
 		if(
 			mags.size()<1
 			||mags[mags.size()-1]>=100
@@ -1167,15 +1266,15 @@ class HDPochardDrum:HDMagAmmo
 		}
 	}
 	states(actor){
-	spawn:
-		PCHM AB -1 nodelay{
-			if(!mags.size()){destroy();return;}
-			int mmm=mags[0];
-			if(mmm>101)mags[0]=min(100,mmm%100);
-			if(mmm<101)frame=1;
-		}stop;
-	spawnempty:
-		PCHM C -1 A_SpawnEmpty();
-		stop;
-	}
+    spawn:
+        PCHM AB -1 nodelay{
+            if(!mags.size()){destroy();return;}
+            int mmm=mags[0];
+            if(mmm>101)mags[0]=min(100,mmm%100);
+            if(mmm<101)frame=1;
+        }stop;
+    spawnempty:
+        PCHM C -1 A_SpawnEmpty();
+        stop;
+    }
 }
