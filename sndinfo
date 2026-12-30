@@ -139,3 +139,19 @@ weapons/jgr_stockdeploy "Sounds/Jaeger/AKS74_StockDeployed.ogg"
 
 weapons/jgr_magin "Sounds/Jaeger/VSS_MagazineIn.ogg"
 weapons/jgr_magout "Sounds/Jaeger/VSS_MagazineOut.ogg"
+
+// Pochard
+$random weapons/pochard {weapons/pch_shot1 weapons/pch_shot2 weapons/pch_shot3 weapons/pch_shot4}
+weapons/pch_shot1 "Sounds/Pochard/Kar98k_Shot_1.ogg"
+weapons/pch_shot2 "Sounds/Pochard/Kar98k_Shot_2.ogg"
+weapons/pch_shot3 "Sounds/Pochard/Kar98k_Shot_3.ogg"
+weapons/pch_shot4 "Sounds/Pochard/Kar98k_Shot_4.ogg"
+
+weapons/pch_magin "Sounds/Pochard/Saiga12K_DrumMagazineIn.ogg"
+weapons/pch_magout "Sounds/Pochard/Saiga12K_DrumMagazineOut.ogg"
+
+weapons/pch_safety "Sounds/Pochard/G3_Safety.ogg"
+weapons/pch_hamhit "Sounds/Pochard/G3_HammerHit.ogg"
+weapons/pch_boltfwd "Sounds/Pochard/G3_BoltSlideForward.ogg"
+weapons/pch_boltbck "Sounds/Pochard/SVT40_BoltSlideBackHeld.ogg"
+weapons/pch_trgreset "Sounds/Pochard/G3_TriggerReset.ogg"
