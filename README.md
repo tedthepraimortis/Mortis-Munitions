@@ -108,6 +108,7 @@ __Trocaz__
 - Name comes from a subspecies of Pigeon, the Trocaz Pigeon, function idea comes from Project Silverfish
 - Sounds from H3VR
 - Model rips done by Satellaview-Dev
+- Fixes for enums from RatCircus. Thanks! - [Tavi]
 
 __Pochard__
 
