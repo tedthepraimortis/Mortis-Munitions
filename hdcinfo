@@ -85,9 +85,12 @@ addAmmoUser => { "ammoName": "MM_4mmSealant", "name": "HDPochard" }
 addAmmoUser => { "ammoName": "EightMilAmmo", "name": "HDPochard" }
 
 addSpawnTableSingleEntry => { "enabled": "#mm_enable_pochard", "tableName": "ChaingunReplaces", "name": "MM_PochardRandom", "weight": "#pochard_vulc_spawn_weight", "persists": "#mm_weapon_persistency" }
-addSpawnTableSingleEntry => { "enabled": "#mm_enable_pochard", "tableName": "ClipBoxReplaces", "name": "HDNDMMag30Random", "weight": "#wigeonmag_clip_spawn_weight", "persists": "#mm_weapon_persistency" }
+addSpawnTableSingleEntry => { "enabled": "#mm_enable_pochard", "tableName": "ClipBoxReplaces", "name": "HDPochardDrumRandom", "weight": "#wigeonmag_clip_spawn_weight", "persists": "#mm_weapon_persistency" }
 addStorageItemListFilter => { "name": "HDPochard", "allowed": "#mm_enable_pochard" }
 addWeaponCrateFilter => { "name": "HDPochard", "allowed": "#mm_enable_pochard" }
+
+newMerchantStoreItem => { "enabled": "#mm_enable_pochard", "type": "weapon", "category": "$MERCH_CAT_MORTISMUNITIONS", "item": "HDPochard", "icon": "PCGLA0", "displayName": "$MERCH_TAG_POCHARD", "basePrice": "#hdm_pochard_price", "flavorText": "$MERCH_FLAVOR_POCHARD" }
+newMerchantStoreItem => { "enabled": "#mm_enable_pochard", "type": "mag", "category": "$MERCH_CAT_MORTISMUNITIONS", "item": "HDPochardDrum", "icon": "PCHMA0", "displayName": "$MERCH_TAG_POCHARDMAG", "basePrice": "#hdm_pochardmag_price", "flavorText": "$MERCH_FLAVOR_POCHARDMAG" }
 
 // Wigeon
 addAmmoUser => { "ammoName": "HDNDMMag30", "name": "HDWigeon" }

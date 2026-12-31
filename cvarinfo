@@ -41,6 +41,7 @@ server float pochard_vulc_spawn_weight = 2.5;
 server float pochardmag_clipbox_spawn_weight = 0.5;
 server bool mm_enable_pochard = true;
 server int hdm_pochard_price = 750;
+server int hdm_pochardmag_price = 125;
 
 // Wigeon
 server float wigeon_shotgun_spawn_weight = 2;
