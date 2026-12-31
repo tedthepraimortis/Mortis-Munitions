@@ -57,7 +57,7 @@ __Trocaz__
 - Magazine fed with a top-up mechanic by holding the bolt back.
 - Notably more reliable, despite its origins, than the ZM66 with no barrel degradation or jamming, at the cost of reload speed, automatic fire and fire rate.
 
-Loadout Code: tcz | scope - 0/1
+Loadout Code: tcz | reflexsight - 0/1
 Magazine: 425 | Ammo: 4mm, 4.26mm UAC
 
 __Pochard__
@@ -72,6 +72,12 @@ __Wigeon__
 __Kakapo__
 
 - plasgma pistol :)
+
+__Jaeger__
+
+- A brother to the Wigeon, a 9mm NDM suppressed carbine made for long range assassinations due to 9mm NDM's excellent ballistic performance out of a long barrel.
+- Due to lack of funding and ultimate canning of the 9mm NDM project, the Jaeger never got to the point where the gun's reliability was heavily prioritized.
+- As such, its final state was pushed onto the civilian market where it sold to acceptable commercial success before being banned in several galactic regions for concerns of revolutionary use to defeat standard issue AGM Garrison armour.
 
 ## Credits
 

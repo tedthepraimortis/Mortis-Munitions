@@ -11,7 +11,7 @@ server int hdm_currawong_price = 225;
 server int hdm_currawongmag_price = 12;
 
 // Featherduster
-server float fduster_clipmag_spawn_weight = 2;
+server float fduster_clip_spawn_weight = 2;
 server float fdusterclip_shellbox_spawn_weight = 2;
 server bool mm_enable_shotpistol = true;
 server int hdm_shotpistol_price = 95;
@@ -19,7 +19,7 @@ server int hdm_shotpistolclip_price = 9;
 
 // Junco
 server float junco_clipbox_spawn_weight = 2;
-server float juncomag_clipmag_spawn_weight = 1.5;
+server float juncomag_clip_spawn_weight = 1.5;
 server bool mm_enable_junco = true;
 server int hdm_junco_price = 35;
 server int hdm_juncomag_price = 5;
@@ -28,6 +28,33 @@ server int hdm_juncomag_price = 5;
 server float trocaz_clipbox_spawn_weight = 2;
 server bool mm_enable_trocaz = true;
 server int hdm_trocaz_price = 55;
+
+// Cayanesis
+server float cayanesis_vulc_spawn_weight = 3;
+server float cayanesismag_clip_spawn_weight = 1;
+server bool mm_enable_cayanesis = true;
+server int hdm_cayanesis_price = 465;
+server int hdm_cayanesismag_price = 45;
+
+// Pochard
+server float pochard_vulc_spawn_weight = 2.5;
+server float pochardmag_clipbox_spawn_weight = 0.5;
+server bool mm_enable_pochard = true;
+server int hdm_pochard_price = 750;
+
+// Wigeon
+server float wigeon_shotgun_spawn_weight = 2;
+server float wigeonmag_clip_spawn_weight = 1;
+server bool mm_enable_wigeon = true;
+server int hdm_wigeon_price = 150;
+server int hdm_wigeonmag_price = 15;
+
+// Jaeger
+server float jaeger_shotgun_spawn_weight = 2;
+server float jaegermag_clip_spawn_weight = 1;
+server bool mm_enable_jaeger = true;
+server int hdm_jaeger_price = 150;
+server int hdm_jaegermag_price = 15;
 
 // Mass
 server bool mm_weapon_persistency = true;

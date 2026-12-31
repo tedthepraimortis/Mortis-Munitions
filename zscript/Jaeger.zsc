@@ -600,6 +600,31 @@ class MM_Jaeger : ZM66ScopeHaver
 	}
 }
 
+class MM_JaegerRandom : IdleDummy
+{
+	States
+	{
+		spawn:
+			TNT1 A 0 nodelay
+			{
+				let wpn=MM_Jaeger(spawn("MM_Jaeger",pos,ALLOW_REPLACE));
+				if(!wpn)return;
+
+				wpn.special=special;
+				for(int i=0;i<5;i++)wpn.args[i]=args[i];
+
+				if(!random(0,9))wpn.weaponstatus[0]|=wpn.JGRFlags_SelectFire;
+				if(!random(0,6))wpn.weaponstatus[0]|=wpn.JGRFlags_Unsuppressed;
+				if(!random(0,2))wpn.weaponstatus[0]|=wpn.JGRFlags_Stock;
+				if(!random(0,3))wpn.weaponstatus[0]|=wpn.JGRFlags_Optic;
+				
+				spawn("MM_NDMMag20",pos+(7,0,0),ALLOW_REPLACE);
+				spawn("MM_NDMMag20",pos+(5,0,0),ALLOW_REPLACE);
+			}
+		stop;
+	}
+}
+
 class MM_NDMMag20:HDMagAmmo
 {
 	default
@@ -628,5 +653,21 @@ class MM_NDMMag20:HDMagAmmo
 		spawnempty:
 			JGRM B -1 A_SpawnEmpty();
 			stop;
+	}
+}
+
+class MM_NDMMag20Random : IdleDummy
+{
+	States
+    {
+		spawn:
+			TNT1 A 0 nodelay
+    	    {
+				spawn("MM_NDMMag20",pos+(frandom(-7,7),frandom(-7,7),frandom(-7,7)),ALLOW_REPLACE);
+				if(!random(0,1))spawn("MM_NDMMag20",pos+(frandom(-5,5),frandom(-5,5),frandom(-5,5)),ALLOW_REPLACE);
+				if(!random(0,3))spawn("MM_NDMMag20",pos+(frandom(-3,3),frandom(-3,3),frandom(-3,3)),ALLOW_REPLACE);
+				if(!random(0,2))spawn("HDNDMBoxPickup",pos+(frandom(-1,1),frandom(-1,1),frandom(-1,1)),ALLOW_REPLACE);
+			}
+    	stop;
 	}
 }
