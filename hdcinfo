@@ -85,7 +85,7 @@ addAmmoUser => { "ammoName": "MM_4mmSealant", "name": "HDPochard" }
 addAmmoUser => { "ammoName": "EightMilAmmo", "name": "HDPochard" }
 
 addSpawnTableSingleEntry => { "enabled": "#mm_enable_pochard", "tableName": "ChaingunReplaces", "name": "MM_PochardRandom", "weight": "#pochard_vulc_spawn_weight", "persists": "#mm_weapon_persistency" }
-addSpawnTableSingleEntry => { "enabled": "#mm_enable_pochard", "tableName": "ClipBoxReplaces", "name": "HDPochardDrumRandom", "weight": "#wigeonmag_clip_spawn_weight", "persists": "#mm_weapon_persistency" }
+addSpawnTableSingleEntry => { "enabled": "#mm_enable_pochard", "tableName": "ClipBoxReplaces", "name": "HDPochardDrumRandom", "weight": "#pochardmag_clipbox_spawn_weight", "persists": "#mm_weapon_persistency" }
 addStorageItemListFilter => { "name": "HDPochard", "allowed": "#mm_enable_pochard" }
 addWeaponCrateFilter => { "name": "HDPochard", "allowed": "#mm_enable_pochard" }
 

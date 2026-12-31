@@ -132,8 +132,14 @@ OB_KAKAPO = "%o was blown sky high by %k's Kakapo.";
 TAG_POCHARD = "P.M.I. \'Pochard\' 8mm LMG";
 PICKUP_POCHARD = "You got the \'Pochard\' LMG!";
 
-TAG_POCHARDDRUM = "8.28mm P.M.I. drum magazine";
+TAG_POCHARDDRUM = "8.28mm \'Pochard\' drum magazine";
 PICKUP_POCHARDDRUM = "Picked up an 8.28mm drum magazine.";
+
+MERCH_TAG_POCHARD = "P.M.I. \'Pochard\' 8mm LMG";
+MERCH_FLAVOR_POCHARD = "She's quite a hefty beast, but will certainly pack a punch! If you let 'er...";
+
+MERCH_TAG_POCHARDMAG = "8.28mm \'Pochard\' Drum Magazine";
+MERCH_FLAVOR_POCHARDMAG = "About as heavy as the gun too!";
 
 // Wigeon 9mm NDM PDW
 TAG_WIGEON = "P.M.I. \'Wigeon\' 9mm NDM PDW";
@@ -146,6 +152,12 @@ JNK_SMACK = "  Smack chamber\n";
 WGNWH_RTYPE = " - Round Type: 9mm NDM\n";
 WGNWH_DTYPE = " - \crp[HEAVY] DRM Enabled!\cc\n";
 WGNWH_WTYPE = " - Weapon Type: Personal Defense Weapon\n";
+
+MERCH_TAG_WIGEON = "P.M.I. \'Wigeon\' 9mm NDM PDW";
+MERCH_FLAVOR_WIGEON = "Floats like a duck, talks like a duck, looks like a duck, yet it's not a duck? Beats me.";
+
+MERCH_TAG_WIGEONMAG = "\'Wigeon\' PDW Casket Magazine";
+MERCH_FLAVOR_WIGEONMAG = "I didn't know that ducks were magazine fed, I always thought they were seed fed. Hmm.";
 
 //Wigeon Mag Messages
 WGNMAGMSG = "Reloading a P.M.I. \'Wigeon\' Magazine into another firearm without authorization is a breach of the P.M.I. End User License Agreement.";
@@ -168,6 +180,12 @@ TAG_CAYANESIS = "P.M.I. \'Cayanesis\' 6mm Carbine";
 TAG_CAYANESISMAG = "\'Cayanesis\' 6mm Flechette Drum";
 PICKUP_CAYANESISMAG = "Picked up a \'Cayanesis\' drum.";
 
+MERCH_TAG_CAYANESIS = "P.M.I. \'Cayanesis\' 6mm Carbine";
+MERCH_FLAVOR_CAYANESIS = "Straight out of a Killzone, to your grubbly little paws! All for the low price of-";
+
+MERCH_TAG_CAYANESISMAG = "\'Cayanesis\' 6mm Flechette Drum";
+MERCH_FLAVOR_CAYANESISMAG = "Lookie! It even spins! Pretty neat, ey?";
+
 CYA_ALTFIRE = "	Shoot/Pump Underbarrel Shotgun\n";
 CYA_ALTRELOAD = "	Reload Underbarrel Shotgun\n";
 CYA_RELOADCHAMBER = "	Reload Shotgun Chamber\n";
@@ -182,3 +200,9 @@ PICKUP_JAEGER = "Picked up a P.M.I. \'Jaeger\' Carbine.";
 TAG_JAEGER = "P.M.I. \'Jaeger\' 9mm NDM Carbine";
 TAG_NDMMAG20 = "P.M.I. \'Jaeger\' Magazine";
 PICKUP_NDMMAG20 = "Picked up a 20-round 9mm NDM magazine.";
+
+MERCH_TAG_JAEGER = "P.M.I. \'Jaeger\' 9mm NDM Carbine";
+MERCH_FLAVOR_JAEGER = "Comes with a suppressor pre-attached! No extra clauses or fees, minus the jamming.";
+
+MERCH_TAG_JAEGERMAG = "P.M.I. \'Jaeger\' Magazine";
+MERCH_FLAVOR_JAEGERMAG = "One of the only magazines P.M.I.'s made that doesn't fail within 30 shots! A true classic.";
